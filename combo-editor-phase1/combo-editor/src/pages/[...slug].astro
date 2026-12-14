@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { nav, legal } from '../config/site';
+export function getStaticPaths() {
+  return [...nav, ...legal].filter(([, href]) => href !== '/')
+    .map(([label, href]) => ({ params: { slug: href.replaceAll('/', '') }, props: { label } }));
+}
+const { label } = Astro.props;
+---
+<BaseLayout title={`${label} | Combo Editor`} description={`${label} on Combo Editor.`} noindex>
+  <h1 class="text-4xl font-bold">{label}</h1>
+  <p class="mt-4">This page is not ready yet.</p>
+</BaseLayout>

@@ -1,0 +1,11 @@
+@import "tailwindcss";
+:root { color-scheme: light; --bg:#F5F6FC; --card:#fff; --line:#E9EBF5; --ink:#20233F; --accent:#5B3FE0; }
+:root[data-theme="dark"] { color-scheme: dark; --bg:#171A3A; --card:#20244A; --line:#343963; --ink:#F5F6FC; --accent:#55D6E8; }
+@theme inline {
+  --color-bg: var(--bg); --color-card: var(--card); --color-line: var(--line);
+  --color-ink: var(--ink); --color-accent: var(--accent);
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Figtree", system-ui, sans-serif;
+}
+h1,h2 { font-family: var(--font-display); letter-spacing: -0.02em; }
+:focus-visible { outline: 3px solid #7C5CFC; outline-offset: 2px; }

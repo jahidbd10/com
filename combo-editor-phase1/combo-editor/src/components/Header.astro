@@ -1,0 +1,29 @@
+---
+import { nav } from '../data/site';
+const path = Astro.url.pathname;
+---
+<header class="border-b border-line bg-card">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-5 py-3">
+    <a href="/" class="font-display text-xl font-bold mr-auto">Combo <span class="rounded-md bg-[#171A3A] px-2 py-1 text-white">Editor</span></a>
+    <button id="menu" class="lg:hidden rounded-lg border border-line px-3 py-2" aria-expanded="false" aria-controls="nav">Menu</button>
+    <button id="theme" class="rounded-lg border border-line px-3 py-2 lg:order-last">Theme</button>
+    <nav id="nav" aria-label="Main" class="hidden w-full flex-col lg:flex lg:w-auto lg:flex-row">
+      {nav.map(n => <a href={n.href} aria-current={path === n.href ? 'page' : undefined}
+        class="rounded-lg px-3 py-2 hover:bg-line aria-[current=page]:text-accent aria-[current=page]:font-semibold">{n.label}</a>)}
+    </nav>
+  </div>
+</header>
+<script>
+  const menu = document.getElementById('menu')!, nav = document.getElementById('nav')!;
+  menu.onclick = () => {
+    const open = nav.classList.toggle('hidden') === false;
+    nav.classList.toggle('flex', open);
+    menu.setAttribute('aria-expanded', String(open));
+  };
+  document.getElementById('theme')!.onclick = () => {
+    const root = document.documentElement;
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.theme = next; } catch {}
+  };
+</script>

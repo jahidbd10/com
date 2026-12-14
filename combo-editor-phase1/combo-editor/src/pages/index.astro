@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { categories } from '../data/site';
+---
+<Base title="Combo Editor: photo, CV and PDF tools" description="Online photo, CV and PDF tools that work in your browser.">
+  <h1 class="max-w-3xl text-4xl sm:text-6xl font-bold">Everything you need, all in one place</h1>
+  <p class="mt-5 max-w-xl text-lg">Photo, CV and PDF tools that will run in your browser. We are building them now.</p>
+  <ul class="mt-10 divide-y divide-line rounded-2xl border border-line bg-card">
+    {categories.map(c => <li><a href={`/${c.slug}/`} class="block p-6 hover:bg-line">
+      <h2 class="text-2xl font-bold text-accent">{c.name}</h2><p>{c.blurb}</p></a></li>)}
+  </ul>
+</Base>
