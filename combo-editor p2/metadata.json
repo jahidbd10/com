@@ -1,0 +1,6 @@
+{
+  "name": "Combo Editor",
+  "description": "Combo Editor — Everything You Need, All in One Place. Free browser-based Photo Tools, CV & Career Builders, and PDF & Document Tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
